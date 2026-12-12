@@ -1,0 +1,39 @@
+name: Evidence report · 证据反馈
+description: Flag an incorrect route, missing match or broken source link. 反馈错误归因、遗漏或失效的证据链接。
+title: "[Evidence] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share only public evidence. Never paste tokens, private data or complete API responses.
+        只提交公开证据，请勿粘贴令牌、私有数据或整段 API 响应。
+  - type: input
+    id: pull
+    attributes:
+      label: Public pull request or passport URL · 公开 PR 或护照链接
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Which part needs review? · 需要检查哪一步？
+      options:
+        - Author or merge commit · 作者或合并提交
+        - Published npm package or reverted change · npm 发布包或已回退的改动
+        - Downstream lockfile or repository revision · 下游锁文件或仓库版本
+        - Coverage, counts or missing sources · 覆盖范围、统计或缺失来源
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What does the report say, and what do the sources show? · 报告与原始证据有何差异？
+      description: |
+        Add relevant public links, package versions, commit SHAs or lockfile line numbers. A semver range alone cannot establish a resolution.
+        请提供相关公开链接、包版本、提交号或锁文件行号。版本范围本身无法证明解析到了哪个版本。
+    validations:
+      required: true
+  - type: input
+    id: snapshot
+    attributes:
+      label: Scan or index date, if shown · 页面所示的扫描或索引日期（如有）

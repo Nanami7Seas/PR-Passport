@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-12T04:31:34.844Z",
+  "index": {
+    "updatedAt": "2026-12-12T07:53:16.754Z",
+    "projects": 112,
+    "snapshots": 174,
+    "packages": 14353,
+    "records": 231490
+  },
+  "author": "alexeyraspopov",
+  "request": {
+    "title": "Rework color detection",
+    "url": "https://github.com/alexeyraspopov/picocolors/pull/87",
+    "metadata": "https://api.github.com/repos/alexeyraspopov/picocolors/pulls/87",
+    "files": "https://github.com/alexeyraspopov/picocolors/pull/87/files",
+    "mergedAt": "2024-10-16T18:01:22Z",
+    "mergeSha": "5b01210390006229a9c9f4622234d43124b9daeb",
+    "commit": "https://github.com/alexeyraspopov/picocolors/commit/5b01210390006229a9c9f4622234d43124b9daeb",
+    "file": "https://github.com/alexeyraspopov/picocolors/blob/5b01210390006229a9c9f4622234d43124b9daeb/picocolors.js",
+    "blob": "2dc32be6b5923ad1c6910dafb551d2ac9fd399fb",
+    "manifest": "https://github.com/alexeyraspopov/picocolors/blob/5b01210390006229a9c9f4622234d43124b9daeb/package.json"
+  },
+  "release": {
+    "version": "1.1.1",
+    "publishedAt": "2024-10-16T18:20:03.921Z",
+    "gitHead": "6f0a4638348ed20633d623ee973f9c9a96f65104",
+    "tarball": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+    "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==",
+    "fileBlob": "e32df8548820fdf608b39331be07a8519a1b6c46",
+    "method": "tokens",
+    "line": 1,
+    "name": "picocolors",
+    "metadata": "https://registry.npmjs.org/picocolors/1.1.1",
+    "history": "https://registry.npmjs.org/picocolors",
+    "compare": "https://github.com/alexeyraspopov/picocolors/compare/5b01210390006229a9c9f4622234d43124b9daeb...6f0a4638348ed20633d623ee973f9c9a96f65104",
+    "manifest": "https://github.com/alexeyraspopov/picocolors/blob/6f0a4638348ed20633d623ee973f9c9a96f65104/package.json",
+    "file": "https://github.com/alexeyraspopov/picocolors/blob/6f0a4638348ed20633d623ee973f9c9a96f65104/picocolors.js#L1",
+    "archiveMember": "package/picocolors.js"
+  },
+  "lock": {
+    "repo": "vitejs/vite",
+    "ref": "v6.0.0",
+    "sha": "814120f2ad387ca3d1e16c7dd403b04ca4b97f75",
+    "path": "pnpm-lock.yaml",
+    "line": 5768,
+    "endLine": 5769,
+    "committedAt": "2024-11-26T09:34:41.000Z",
+    "sourceSha256": "16e2069923d57d0d4782e61da1fc53c9d27185709f543eac3f80e14541cf9635",
+    "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==",
+    "url": "https://github.com/vitejs/vite/blob/814120f2ad387ca3d1e16c7dd403b04ca4b97f75/pnpm-lock.yaml#L5768-L5769",
+    "commit": "https://github.com/vitejs/vite/commit/814120f2ad387ca3d1e16c7dd403b04ca4b97f75",
+    "raw": "https://raw.githubusercontent.com/vitejs/vite/814120f2ad387ca3d1e16c7dd403b04ca4b97f75/pnpm-lock.yaml"
+  },
+  "scope": "One retained file and, when present, an exact lockfile match. This does not establish installation, execution or first adoption."
+}

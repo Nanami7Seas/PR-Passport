@@ -1,0 +1,66 @@
+# How to audit a route
+
+**A verified destination means a particular project snapshot locked the npm archive containing a change from a merged pull request.** The match concerns one named source file. A PR can change many files, and a lockfile can include development, optional and transitive dependencies. This evidence cannot establish who wrote every line, whether anyone installed the package, or whether the changed code ran.
+
+## Walk through a real example
+
+1. Open [picocolors #87](https://github.com/alexeyraspopov/picocolors/pull/87) and its [public API record](https://api.github.com/repos/alexeyraspopov/picocolors/pulls/87). Check `user.login`, `merged`, `merged_at` and `merge_commit_sha`. GitHub records a PR by **alexeyraspopov** merged on 16 October 2024 at 18:01:22 UTC.
+2. Compare [the PR files](https://api.github.com/repos/alexeyraspopov/picocolors/pulls/87/files?per_page=100) with [the merged commit](https://github.com/alexeyraspopov/picocolors/commit/5b01210390006229a9c9f4622234d43124b9daeb). The change to `picocolors.js` includes the declarations of `p` and `isColorSupported`. The other files cover tests and CI.
+3. Check `time["1.1.1"]` in the [npm package history](https://registry.npmjs.org/picocolors). Publication followed at 18:20:03.921 UTC. The [individual version record](https://registry.npmjs.org/picocolors/1.1.1) gives `gitHead`, `dist.tarball` and `dist.integrity`. The [comparison](https://github.com/alexeyraspopov/picocolors/compare/5b01210390006229a9c9f4622234d43124b9daeb...6f0a4638348ed20633d623ee973f9c9a96f65104) shows that the recorded head descends from the merge.
+4. Read the declarations [at merge](https://github.com/alexeyraspopov/picocolors/blob/5b01210390006229a9c9f4622234d43124b9daeb/picocolors.js#L1-L10) and [at publication](https://github.com/alexeyraspopov/picocolors/blob/6f0a4638348ed20633d623ee973f9c9a96f65104/picocolors.js#L1-L4). Line breaks changed. The complete token sequences of the changed statements survived. The file at the npm head matches `package/picocolors.js` inside the [published archive](https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz) byte for byte.
+5. Check [lines 5768–5769 of Vite v6.0.0](https://github.com/vitejs/vite/blob/814120f2ad387ca3d1e16c7dd403b04ca4b97f75/pnpm-lock.yaml#L5768-L5769). The lock entry names `picocolors@1.1.1` and gives the same SHA-512 digest. The revision date describes the observed snapshot. Finding the first adoption would require a separate historical investigation.
+
+This example also shows why guessing the release from a tag or a manifest version fails. The [package manifest at the npm head](https://github.com/alexeyraspopov/picocolors/blob/6f0a4638348ed20633d623ee973f9c9a96f65104/package.json) still says `1.1.0`. The [v1.1.1 tag commit](https://github.com/alexeyraspopov/picocolors/commit/7249f8c5d4825550f70bc1ea98652639933d3bbd) came later in Git history. The archive itself contains `1.1.1`.
+
+## Replay a downloaded proof
+
+In the route explorer, select the release and snapshot, then choose **Evidence JSON**. A [real export](media/pr-passport-87-evidence.json) is included for the route above. From a development checkout with dependencies installed, Git 2.49 or later, and network access, run
+
+```sh
+pnpm verify:proof docs/media/pr-passport-87-evidence.json
+```
+
+Replace the path with your own download to check another route. [The command](../scripts/verify-proof.ts) uses the same evidence rules as the server. It reads neither the bundled reports nor the downstream index. It requests the public PR again, targets the specific source file and npm version even if popularity rankings have changed, downloads the archive and independently fetches the lockfile from the recorded Git SHA. It checks the raw lockfile digest, reachable record, line numbers and exact archive hash. A proof with a null lock verifies only the upstream release.
+
+Exit status 0 means the selected evidence was reproduced. A nonzero status can reflect a changed public record, edited export, unsupported data, network failure or rate limit. The comparison includes the PR title, which the author can edit after merge. For a named tag or branch, the verifier also requires the name to resolve to the recorded commit. A moved or deleted ref can prevent reproduction. `HEAD` labels a default-branch observation at scan time, so the verifier requests its exact historical commit without checking today's branch tip. Scan timestamps and historical index totals are contextual. This tool does not attest to them or provide a cryptographic signature from a publisher.
+
+## What the analyzer checks
+
+| Step             | Required evidence                                                                                                                                                                                                                                                                                                                                           |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Authorship       | The public PR detail record provides the author. A profile scan checks this login against the requested profile again after discovery.                                                                                                                                                                                                                      |
+| Merge            | The PR is closed, marked merged, timestamped and has a full merge commit ID. The changed path, change type, Git blob ID and patch must match in both the PR and the commit.                                                                                                                                                                                 |
+| Package identity | The nearest `package.json` at merge and at the release head names the same publishable package in the same directory. A nested private or unnamed workspace stops the search. The registry version must identify the same GitHub repository and agree on the directory if supplied.                                                                         |
+| Publication      | The [full npm metadata](https://github.com/npm/registry/blob/main/docs/responses/package-metadata.md) gives a publication time at or after merge. The version's `gitHead` must equal the merged SHA or be ahead of it with zero commits behind and the merge as the [common ancestor](https://docs.github.com/en/rest/commits/commits#compare-two-commits). |
+| Archive          | The server checks the canonical npm tarball URL, computes SHA-512 over the compressed bytes and checks the embedded manifest's name and version. The same relative path must contain exactly the bytes at the npm head. No files are extracted to disk or run.                                                                                              |
+| Retention        | A Git blob match proves the entire merged source file survives. Otherwise, only the JavaScript comparison below can establish retention.                                                                                                                                                                                                                    |
+| Destination      | The [lock index](index.md) must contain the same package name, exact version and SHA-512 in another repository. Dated snapshots before publication are excluded. Multiple matching versions or snapshots in one repository still represent one destination.                                                                                                 |
+
+### Merge strategies and GitHub API versions
+
+[GitHub's PR detail endpoint](https://docs.github.com/en/rest/pulls/pulls?apiVersion=2022-11-28#get-a-pull-request) can expose a test merge SHA before merge. Afterwards the SHA represents the merge commit, squash commit or updated base tip for a rebase. The submitted branch tip is never used as a substitute. A multi-commit rebase may only expose the final change at that tip. The analyzer omits files it cannot tie to both the PR and that commit.
+
+[GitHub removed `merge_commit_sha` in REST version 2026-03-10](https://docs.github.com/en/rest/about-the-rest-api/breaking-changes#version-2026-03-10). The server requests `2022-11-28` for PR details only. This also matches the current unversioned API links above. Other GitHub requests use `2026-03-10`. GitHub lists [10 March 2028 as the end of support](https://docs.github.com/en/rest/about-the-rest-api/api-versions#supported-api-versions) for the earlier version. Before that date, maintainers should migrate the merge lookup and recheck regular, squash and rebased examples.
+
+### JavaScript retention
+
+For a modified `.js`, `.mjs` or `.cjs` file whose bytes changed again after merge, [the comparator](../server/changes.ts) parses the first parent's file, the merged file and the publication file with [Acorn](https://github.com/acornjs/acorn/blob/master/acorn/README.md). It preserves token boundaries, raw literals and automatic semicolon insertions while ignoring comments and layout.
+
+- Removing the common prefix and suffix of complete top-level statements isolates a contiguous changed span. All statements between its endpoints must survive.
+- The new span must be absent from the parent and occur exactly once in the published file. Up to six adjacent tokens from each unchanged neighboring statement anchor it in context.
+- A pure insertion must have a unique insertion site. If those neighboring statements still appear together without the inserted code, the check cannot establish where the code survived.
+- Replacements require unambiguous neighboring anchors when present. Restoring the old statements in their original order, even with intervening edits, prevents a positive match. So do a return to the parent bytes, ambiguous repetition and an unparseable file. The byte-for-byte check between the publication source and archive remains mandatory.
+
+This is a source comparison. It does not prove semantic equivalence, continuous retention through every intermediate commit or causation if identical code was independently reintroduced. A source-only change, including a comment, can travel in an exact file match. Build output, minification and file moves can hide genuine contributions from this method.
+
+## Coverage and gaps
+
+The [profile scan](../server/analyze.ts) considers the first 30 public merged PR search results ordered by recent updates. It checks up to five, favoring indexed names and different repositories. Titles suggesting documentation, releases, tests and routine maintenance get a lower priority. A second PR from an indexed repository may be checked when few other repositories match. These hints influence order only. [Sampling results](index.md) distinguish candidate metadata from verified releases. A direct PR link skips search. These limits bound [GitHub API usage](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api).
+
+The [upstream check](../server/upstream.ts) uses the first page of up to 100 files per endpoint and examines up to four matching source files across two package directories. It considers JavaScript, TypeScript, Vue, Svelte and common stylesheet sources with simple paths, skipping typical tests, examples, documentation and minified files. It looks up to seven directories for a manifest. A package gets one representative file for its proven releases.
+
+Each PR gets up to four version checks, divided evenly across the packages found. Indexed versions are prioritized by lockfile hits, reserving a place for the earliest stable indexed release after merge in case newer versions rewrote the file. Remaining slots favor chronologically earlier stable publications after the merge. A candidate with absent or incomplete evidence stays outside verified counts. Explicitly conflicting repository, ancestry, content or integrity evidence cannot create a destination.
+
+[Archive inspection](../server/artifact.ts) supports ordinary ustar records, with limits of 4,096 entries and 16 MiB inflated. Extended headers and links are unsupported. JavaScript parsing is limited to 192 KiB and 32,768 tokens per file. The registry's `gitHead` and repository metadata are publisher-supplied claims. The additional byte and ancestry checks narrow the claim, but do not constitute a signed [npm provenance](https://docs.npmjs.com/viewing-package-provenance/) audit.
+
+An empty result can reflect limited coverage, omitted files, a publication without a usable head, or an API failure. A verified release can also have zero destinations in the current index. Partial failures leave earlier verified releases intact. Use `node --test tests/upstream.test.ts` for deterministic positive and negative cases. The [example refresh script](../scripts/examples.ts) uses the same analyzer and records public observations in [examples.json](../data/examples.json).

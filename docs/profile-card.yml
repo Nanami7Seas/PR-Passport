@@ -1,0 +1,76 @@
+name: Refresh my PR Passport
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 8 * * 2"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-passport-card
+
+jobs:
+  card:
+    if: github.ref_name == github.event.repository.default_branch && !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      svg: ${{ steps.encode.outputs.svg }}
+    steps:
+      - name: Check out the reviewed generator
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: "PASSPORT_REPOSITORY"
+          ref: "PASSPORT_REVISION"
+          path: generator
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.22.3"
+          package-manager-cache: false
+      - name: Install locked dependencies
+        working-directory: generator
+        run: |
+          npm install --global --ignore-scripts pnpm@11.25.0
+          pnpm install --prod --frozen-lockfile --ignore-scripts
+      - name: Verify the selected route
+        working-directory: generator
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PASSPORT: "PASSPORT_URL"
+        run: node scripts/profile-card.ts "$PASSPORT" "$RUNNER_TEMP/pr-passport.svg"
+      - name: Pass only the verified image to the write job
+        id: encode
+        run: |
+          test -s "$RUNNER_TEMP/pr-passport.svg"
+          echo "svg=$(base64 -w 0 "$RUNNER_TEMP/pr-passport.svg")" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: card
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check out my profile
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: profile
+      - name: Update only the SVG when it changed
+        working-directory: profile
+        env:
+          SVG: ${{ needs.card.outputs.svg }}
+        run: |
+          test -n "$SVG"
+          test ! -L pr-passport.svg
+          test ! -d pr-passport.svg
+          printf '%s' "$SVG" | base64 --decode > pr-passport.svg
+          test -s pr-passport.svg
+          git add -- pr-passport.svg
+          if git diff --cached --quiet -- pr-passport.svg; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh verified PR Passport' -- pr-passport.svg
+          git push

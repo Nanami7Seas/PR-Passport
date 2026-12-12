@@ -1,0 +1,25 @@
+.identity .micro {
+  flex-wrap: wrap;
+  gap: 3px 14px;
+}
+.identity .micro span {
+  letter-spacing: 0.05em;
+  color: #adc3e4;
+  white-space: nowrap;
+}
+.modal-body .preview {
+  display: grid;
+  align-items: center;
+  text-align: center;
+}
+.modal-body .preview p {
+  margin: 0;
+}
+.share-actions a.primary:not([href]) {
+  pointer-events: none;
+  opacity: 0.65;
+}
+.modal-body details .muted {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}

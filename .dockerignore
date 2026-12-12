@@ -1,0 +1,21 @@
+# Only send build inputs and runtime files to the builder.
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!index.html
+!docs/profile-card.yml
+!scripts/pages-links.ts
+!tsconfig.json
+!vite.config.ts
+!assets/fonts/**
+!data/**
+!public/**
+!server/**
+!web/**
+**/.env*
+**/.npmrc
+**/*.pem
+**/*.key

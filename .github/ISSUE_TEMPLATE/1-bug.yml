@@ -1,0 +1,37 @@
+name: Bug report · 缺陷报告
+description: Report broken behavior, layout or sharing. 反馈功能、布局或分享问题。
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use the **Evidence** form for incorrect routes. For security issues, follow SECURITY.md privately.
+        传播路径有误请用「证据反馈」。安全问题请按 SECURITY.md 私下报告。
+
+        Issues are public. Remove credentials, private URLs and identifying details from logs and screenshots.
+        Issue 面向公众，请先从日志和截图中移除凭据、私有链接和个人信息。
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce · 复现步骤
+      description: Include a public example or the exact input type if relevant. 可附公开示例或输入类型。
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior · 预期与实际表现
+      description: Include the message you saw and which step failed. 请说明错误提示和出错步骤。
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment · 使用环境
+      description: Pages or Node, browser and OS. Include the repo subpath for Pages or Node version for a server issue. 请注明静态版或服务端、浏览器及系统，并附部署子路径或 Node 版本。
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Release or commit, if known · 版本或提交号（如已知）

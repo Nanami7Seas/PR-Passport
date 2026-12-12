@@ -1,0 +1,197 @@
+{
+  "/pr/alexeyraspopov/picocolors/87": {
+    "author": "alexeyraspopov",
+    "checkedAt": "2026-12-12T04:31:34.844Z",
+    "pulls": [
+      {
+        "repo": "alexeyraspopov/picocolors",
+        "number": 87,
+        "title": "Rework color detection",
+        "author": "alexeyraspopov",
+        "state": "merged",
+        "packages": [
+          {
+            "name": "picocolors",
+            "directory": "",
+            "file": "picocolors.js",
+            "mergeBlob": "2dc32be6b5923ad1c6910dafb551d2ac9fd399fb",
+            "releases": [
+              {
+                "version": "1.1.1",
+                "publishedAt": "2024-10-16T18:20:03.921Z",
+                "gitHead": "6f0a4638348ed20633d623ee973f9c9a96f65104",
+                "tarball": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+                "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==",
+                "fileBlob": "e32df8548820fdf608b39331be07a8519a1b6c46",
+                "method": "tokens",
+                "line": 1
+              }
+            ]
+          }
+        ],
+        "issues": [],
+        "mergedAt": "2024-10-16T18:01:22Z",
+        "mergeSha": "5b01210390006229a9c9f4622234d43124b9daeb"
+      }
+    ],
+    "issues": []
+  },
+  "/pr/chalk/strip-ansi/49": {
+    "author": "gtm-nayan",
+    "checkedAt": "2026-12-12T04:31:43.418Z",
+    "pulls": [
+      {
+        "repo": "chalk/strip-ansi",
+        "number": 49,
+        "title": "perf: only create regex once",
+        "author": "gtm-nayan",
+        "state": "merged",
+        "packages": [
+          {
+            "name": "strip-ansi",
+            "directory": "",
+            "file": "index.js",
+            "mergeBlob": "ba19750e64e061f4f7afa8dbd468234b1770efbc",
+            "releases": [
+              {
+                "version": "7.1.0",
+                "publishedAt": "2023-05-28T09:55:04.358Z",
+                "gitHead": "1fdc531d4046cbaa830460f5c74452bf1f0a0884",
+                "tarball": "https://registry.npmjs.org/strip-ansi/-/strip-ansi-7.1.0.tgz",
+                "integrity": "sha512-iq6eVVI64nQQTRYq2KtEg2d2uU7LElhTJwsH4YzIHZshxlgZms/wIc4VoDQTlG/IvVIrBKG06CrZnp0qv7hkcQ==",
+                "fileBlob": "ba19750e64e061f4f7afa8dbd468234b1770efbc",
+                "method": "exact",
+                "line": 3
+              },
+              {
+                "version": "7.1.2",
+                "publishedAt": "2025-09-08T15:05:29.146Z",
+                "gitHead": "c51e2883f3579628f7bffd40a13070e563bcc2c6",
+                "tarball": "https://registry.npmjs.org/strip-ansi/-/strip-ansi-7.1.2.tgz",
+                "integrity": "sha512-gmBGslpoQJtgnMAvOVqGZpEz9dyoKTCzy2nfz/n8aIFhN/jCE/rCmcxabB6jOOHV+0WNnylOxaxBQPSvcWklhA==",
+                "fileBlob": "ba19750e64e061f4f7afa8dbd468234b1770efbc",
+                "method": "exact",
+                "line": 3
+              }
+            ]
+          }
+        ],
+        "issues": [
+          "mismatch"
+        ],
+        "mergedAt": "2023-05-28T09:53:40Z",
+        "mergeSha": "840a5ea748d34ca914ab2aaa9755c4fb8e9ac115"
+      }
+    ],
+    "issues": []
+  },
+  "/pr/chalk/ansi-regex/58": {
+    "author": "llimllib",
+    "checkedAt": "2026-12-12T04:31:50.324Z",
+    "pulls": [
+      {
+        "repo": "chalk/ansi-regex",
+        "number": 58,
+        "title": "Fix: Handle all valid ST characters",
+        "author": "llimllib",
+        "state": "merged",
+        "packages": [
+          {
+            "name": "ansi-regex",
+            "directory": "",
+            "file": "index.js",
+            "mergeBlob": "ddfdba39a783a40239aa65c753ae42677973f89d",
+            "releases": [
+              {
+                "version": "6.1.0",
+                "publishedAt": "2024-09-09T13:57:56.873Z",
+                "gitHead": "f338e1814144efb950276aac84135ff86b72dc8e",
+                "tarball": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.1.0.tgz",
+                "integrity": "sha512-7HSX4QQb4CspciLpVFwyRe79O3xsIZDDLER21kERQ71oaPodF8jL725AgJMFAYbooIqolJoRLuM81SpeUkpkvA==",
+                "fileBlob": "ddfdba39a783a40239aa65c753ae42677973f89d",
+                "method": "exact",
+                "line": 2
+              }
+            ]
+          }
+        ],
+        "issues": [
+          "limited",
+          "mismatch"
+        ],
+        "mergedAt": "2024-09-09T13:55:46Z",
+        "mergeSha": "9cba40dc3df00ee7316c01db4955d31ef7527012"
+      }
+    ],
+    "issues": []
+  },
+  "/pr/debug-js/debug/926": {
+    "author": "calvintwr",
+    "checkedAt": "2026-12-12T04:31:57.299Z",
+    "pulls": [
+      {
+        "repo": "debug-js/debug",
+        "number": 926,
+        "title": "Fix/debug depth",
+        "author": "calvintwr",
+        "state": "merged",
+        "packages": [
+          {
+            "name": "debug",
+            "directory": "",
+            "file": "src/node.js",
+            "mergeBlob": "715560a4ca8fb4c8dd6353eafdde6e83af28f05e",
+            "releases": [
+              {
+                "version": "4.4.3",
+                "publishedAt": "2025-09-13T17:25:19.732Z",
+                "gitHead": "6b2c5fbdb7d414483d9e306ef234acb4cd7ea67c",
+                "tarball": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+                "integrity": "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==",
+                "fileBlob": "715560a4ca8fb4c8dd6353eafdde6e83af28f05e",
+                "method": "exact",
+                "line": 190
+              },
+              {
+                "version": "4.4.0",
+                "publishedAt": "2024-12-06T12:32:46.280Z",
+                "gitHead": "7e3814cc603bf64fdd69e714e0cf5611ec31f43b",
+                "tarball": "https://registry.npmjs.org/debug/-/debug-4.4.0.tgz",
+                "integrity": "sha512-6WTZ/IxCY/T6BALoZHaE4ctp9xm+Z5kY/pzYaCHRFeyVhojxlrm+46y68HA6hr0TcwEssoxNiDEUJQjfPZ/RYA==",
+                "fileBlob": "715560a4ca8fb4c8dd6353eafdde6e83af28f05e",
+                "method": "exact",
+                "line": 190
+              },
+              {
+                "version": "4.3.7",
+                "publishedAt": "2024-09-06T00:52:57.702Z",
+                "gitHead": "bc60914816e5e45a5fff1cd638410438fc317521",
+                "tarball": "https://registry.npmjs.org/debug/-/debug-4.3.7.tgz",
+                "integrity": "sha512-Er2nc/H7RrMXZBFCEim6TCmMk02Z8vLC2Rbi1KEBggpo0fS6l0S1nnapwmIi3yW/+GOJap1Krg4w0Hg80oCqgQ==",
+                "fileBlob": "715560a4ca8fb4c8dd6353eafdde6e83af28f05e",
+                "method": "exact",
+                "line": 190
+              },
+              {
+                "version": "4.3.5",
+                "publishedAt": "2024-05-31T11:40:15.895Z",
+                "gitHead": "5464bdddbc6f91b2aef2ad20650d3a6cfd9fcc3a",
+                "tarball": "https://registry.npmjs.org/debug/-/debug-4.3.5.tgz",
+                "integrity": "sha512-pt0bNEmneDIvdL1Xsd9oDQ/wrQRkXDT4AUWlNZNPKvW5x/jyO9VFXkJUP07vQ2upmw5PlaITaPKc31jK13V+jg==",
+                "fileBlob": "715560a4ca8fb4c8dd6353eafdde6e83af28f05e",
+                "method": "exact",
+                "line": 190
+              }
+            ]
+          }
+        ],
+        "issues": [
+          "limited"
+        ],
+        "mergedAt": "2024-05-31T11:34:50Z",
+        "mergeSha": "cac39b1c5b018b0fe93a53a05f084eee543d17f5"
+      }
+    ],
+    "issues": []
+  }
+}

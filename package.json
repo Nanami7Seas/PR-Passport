@@ -1,0 +1,61 @@
+{
+  "name": "pr-passport",
+  "version": "1.0.0",
+  "description": "Follow a merged pull request into an npm tarball and a downstream project's lockfile.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "node --watch server/main.ts --dev",
+    "build": "vite build",
+    "build:pages": "vite build --mode pages && node scripts/pages-data.ts && node scripts/pages-notices.ts",
+    "pages:links": "node scripts/pages-links.ts",
+    "preview:pages": "vite preview --mode pages --host 127.0.0.1 --port 4318 --strictPort",
+    "test:pages": "playwright test --config playwright.pages.config.ts",
+    "test:pages:live": "node --test tests/pages-live.ts",
+    "start": "node server/main.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "node --test tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "test:live": "node --test tests/live.ts",
+    "index": "node scripts/index.ts",
+    "examples": "node scripts/examples.ts",
+    "verify:proof": "node scripts/verify-proof.ts",
+    "globe": "node scripts/globe.ts",
+    "brand": "node scripts/brand.ts",
+    "capture": "node scripts/capture.ts"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "acorn": "8.19.2",
+    "lucide-react": "1.90.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.10",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@playwright/test": "1.66.0",
+    "@types/d3-geo": "3.1.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/topojson-client": "3.1.5",
+    "d3-geo": "3.1.2",
+    "sharp": "0.35.6",
+    "topojson-client": "3.1.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "world-atlas": "2.0.2",
+    "yaml": "2.9.1"
+  }
+}
